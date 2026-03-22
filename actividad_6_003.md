@@ -148,7 +148,36 @@ versión de la rama que se está mergeando
    git checkout main
    ```
 
-2. Modifica **la línea 2** de `historia.txt` para que quede así:
+2. Crea una rama nueva desde `main`:
+
+   ```bash
+   git checkout -b version-alternativa
+   ```
+
+3. En esta rama, modifica **la línea 2** de `historia.txt` para que quede así:
+
+   ```text
+   Línea 2: La historia toma un camino alternativo en otra rama.
+   ```
+
+4. Añade y haz commit:
+
+   ```bash
+   git add historia.txt
+   git commit -m "Modifica línea 2 en rama alternativa"
+   ```
+
+---
+
+### Reto 3.2 – Volver a `main` y preparar la versión principal
+
+1. Vuelve a la rama `main`:
+
+   ```bash
+   git checkout main
+   ```
+
+2. Ahora modifica **la misma línea 2** de `historia.txt` para que quede así:
 
    ```text
    Línea 2: La historia principal avanza en la rama main.
@@ -159,27 +188,6 @@ versión de la rama que se está mergeando
    ```bash
    git add historia.txt
    git commit -m "Modifica línea 2 en main"
-   ```
-
-### Reto 3.2 – Rama `version-alternativa`
-
-1. Crea una rama nueva desde `main`:
-
-   ```bash
-   git checkout -b version-alternativa
-   ```
-
-2. En esta rama, vuelve a modificar **la misma línea 2**, pero con un texto distinto, por ejemplo:
-
-   ```text
-   Línea 2: La historia toma un camino alternativo en otra rama.
-   ```
-
-3. Añade y haz commit:
-
-   ```bash
-   git add historia.txt
-   git commit -m "Modifica línea 2 en rama alternativa"
    ```
 
 Ahora `main` y `version-alternativa` han modificado la misma línea de forma distinta: eso provocará un conflicto.
@@ -340,5 +348,34 @@ Tu repositorio de la Actividad 6.3 debe incluir al menos:
 - 3 pts – Calidad de la reflexión en `reflexion-6-3.md` (entender el porqué, no solo el cómo).
 
 **Puntuación máxima: 10 puntos.**
+
+---
+
+## 🤖 Evaluación automática y redacción de informe
+
+Esta actividad incluye una evaluación automática similar a la de las actividades anteriores, adaptada a merges y conflictos:
+
+- Workflow: `.github/workflows/evaluacion.yml`
+- Script de evaluación: `tools/evaluar_repo.py`
+- Script de redacción IA: `tools/ai_redactor.py`
+
+### ¿Qué genera?
+
+Al ejecutarse en GitHub Actions, se generan los siguientes archivos en `reportes/`:
+
+- `informe.md` (resumen técnico de evaluación)
+- `informe.json` (métricas en formato estructurado)
+- `metricas.csv` (puntuaciones por criterio)
+- `arbol.txt` (resumen del árbol del repositorio)
+
+Si hay credenciales de IA configuradas en Secrets/Variables, también se generan:
+
+- `retro.md` (retroalimentación redactada por IA)
+- `retro.docx` (versión formal en Word)
+
+### Parámetros del workflow (`workflow_dispatch`)
+
+- `min_commits` (por defecto: `4`)
+- `required_files` (por defecto: `historia.txt,cp1-estado-inicial.txt,cp2-merge-limpio.txt,cp3-conflicto.txt,cp4-resolucion-conflicto.txt,reflexion-6-3.md`)
 
 ---
